@@ -1,0 +1,5 @@
+FROM data.forgejo.org/forgejo/runner:13
+USER root
+RUN apk add --no-cache ca-certificates
+COPY caddy-root.crt /usr/local/share/ca-certificates/forgejo-root-ca.crt
+RUN update-ca-certificates

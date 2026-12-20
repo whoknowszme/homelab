@@ -1,0 +1,50 @@
+name: forgejo-runner
+
+networks:
+  ci:
+
+volumes:
+  dind_data:
+
+services:
+  docker-in-docker:
+    image: docker:dind
+    container_name: docker-dind
+    privileged: true
+    command: ["dockerd", "-H", "tcp://0.0.0.0:2375"]
+    restart: unless-stopped
+    extra_hosts:
+      - "forgejo.home.arpa:192.168.122.8"  # Comment when using an actual domain name
+    volumes:
+      - dind_data:/var/lib/docker
+      - ./caddy-root.crt:/certs/ca.crt:ro
+      - ./caddy-root.crt:/etc/docker/certs.d/forgejo.home.arpa/ca.crt:ro
+    networks:
+      - ci
+    healthcheck:
+      test: ["CMD", "docker", "-H", "tcp://localhost:2375", "info"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  forgejo-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.runner
+    container_name: forgejo-runner
+    depends_on:
+      docker-in-docker:
+        condition: service_healthy
+    environment:
+      DOCKER_HOST: tcp://docker-in-docker:2375
+      SSL_CERT_FILE: /certs/ca.crt
+    extra_hosts:
+      - "forgejo.home.arpa:192.168.122.8" # Comment when using an actual domain name
+    user: 1000:1000
+    volumes:
+      - ./data:/data
+      - ./caddy-root.crt:/certs/ca.crt:ro
+    restart: unless-stopped
+    command: "forgejo-runner daemon --config config.yml"
+    networks:
+      - ci

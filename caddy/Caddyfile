@@ -1,0 +1,11 @@
+{
+	local_certs
+}
+
+forgejo.home.arpa {
+	reverse_proxy forgejo:3000
+}
+
+pihole.home.arpa {
+	reverse_proxy pihole:80
+}

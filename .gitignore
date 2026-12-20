@@ -1,0 +1,16 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local Caddy root CA
+caddy-root.crt
+
+# Persistent application data
+/forgejo/data/
+/pihole/etc-pihole/
+
+# Runner registration state and token files
+/forgejo-runner/data/config.yml
+/forgejo-runner/data/.runner
+/forgejo-runner/data/secrets/

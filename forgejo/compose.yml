@@ -1,0 +1,27 @@
+name: forgejo
+
+networks:
+  proxy:
+    external: true
+
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:17
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__server__DOMAIN=forgejo.home.arpa
+      - FORGEJO__server__ROOT_URL=https://forgejo.home.arpa/
+      - FORGEJO__server__SSH_DOMAIN=forgejo.home.arpa
+      - FORGEJO__server__SSH_PORT=222
+      - FORGEJO__server__SSH_LISTEN_PORT=22
+    restart: always
+    networks:
+      - proxy
+    volumes:
+      - ./data:/data
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "222:22"
+      # Web UI is not published. Caddy proxies forgejo:3000 over the proxy network.
