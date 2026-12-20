@@ -157,19 +157,9 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
 Replace `192.168.1.2` below with the IP address of the machine running Docker.
 Add this line to the hosts file on each computer that should access Forgejo and Pi-hole:
 
-- **Linux:** Edit `/etc/hosts`, for example with `sudo nano /etc/hosts`, and add:
-
-  ```text
-  192.168.1.2 forgejo.home.arpa pihole.home.arpa
-  ```
-
-- **macOS:** Edit `/etc/hosts` with `sudo nano /etc/hosts` and add the same line:
-
-  ```text
-  192.168.1.2 forgejo.home.arpa pihole.home.arpa
-  ```
-
-- **Windows:** Open Notepad as Administrator, open `C:\Windows\System32\drivers\etc\hosts` (select **All files** if it is not shown), and add the same line:
+- **Linux:** Edit `/etc/hosts`, with `sudo nano /etc/hosts`.
+- **macOS:** Edit `/etc/hosts` with `sudo nano /etc/hosts`.
+- **Windows:** Open Notepad as Administrator, open `C:\Windows\System32\drivers\etc\hosts` (select **All files** if it is not shown).
 
   ```text
   192.168.1.2 forgejo.home.arpa pihole.home.arpa
