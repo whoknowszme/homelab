@@ -161,9 +161,9 @@ Add this line to the hosts file on each computer that should access Forgejo and 
 - **macOS:** Edit `/etc/hosts` with `sudo nano /etc/hosts`.
 - **Windows:** Open Notepad as Administrator, open `C:\Windows\System32\drivers\etc\hosts` (select **All files** if it is not shown).
 
-  ```text
-  192.168.1.2 forgejo.home.arpa pihole.home.arpa
-  ```
+```text
+192.168.1.2 forgejo.home.arpa pihole.home.arpa
+```
 
 ## Security notes
 
