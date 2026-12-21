@@ -38,6 +38,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
    ```
 
 2. **Configure Pi-hole:**
+
    Copy the example environment file and set the timezone and a strong password:
 
    ```bash
@@ -65,7 +66,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
    **Pihole:** https://pihole.home.arpa
 
 4. **Trust the local Caddy CA for the runner:**
-   
+
    From the project root, copy the root certificate into the runner directory and set its ownership:
 
    ```bash
@@ -118,6 +119,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
 ## Create and register a Forgejo runner
 
 1. **Choose the runner scope.**
+
    Create the runner at the narrowest scope that needs it:
 
    - Repository: **Repository Settings → Actions → Runners**
@@ -129,11 +131,13 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
    ![Create a runner in Forgejo](docs/images/runner-creation.png)
 
 2. **Copy the registration details.**
+
    Forgejo displays the runner UUID and registration token after creation. Copy them before leaving that page; the token may not be shown again. Treat the token as a secret: do not paste it into issues, screenshots, or a committed file. If it is lost, create or rotate a token in Forgejo.
 
    ![Copy the runner UUID and token](docs/images/copy-runner-token.png)
 
 3. **Put the UUID and token into the local config.**
+
    After copying the example file as described above, edit `forgejo-runner/data/config.yml` and fill in the connection values:
 
    ```yaml
