@@ -14,7 +14,7 @@ services:
     command: ["dockerd", "-H", "tcp://0.0.0.0:2375"]
     restart: unless-stopped
     extra_hosts:
-      - "forgejo.home.arpa:192.168.122.8"  # Comment when using an public domain
+      - "forgejo.home.arpa:192.168.1.2" # Comment when using an public domain
     volumes:
       - dind_data:/var/lib/docker
       - ./caddy-root.crt:/certs/ca.crt:ro
@@ -39,7 +39,7 @@ services:
       DOCKER_HOST: tcp://docker-in-docker:2375
       SSL_CERT_FILE: /certs/ca.crt
     extra_hosts:
-      - "forgejo.home.arpa:192.168.122.8" # Comment when using an public domain
+      - "forgejo.home.arpa:192.168.1.2" # Comment when using an public domain
     user: 1000:1000
     volumes:
       - ./data:/data

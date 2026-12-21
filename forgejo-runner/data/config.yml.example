@@ -206,7 +206,7 @@ container:
   privileged: false
   # And other options to be used when the container is started (e.g., --volume /etc/ssl/certs:/etc/ssl/certs:ro).
   # options: "--add-host=host.docker.internal:host-gateway -e DOCKER_HOST=tcp://host.docker.internal:2375"
-  options: "--add-host=forgejo.home.arpa:192.168.122.8" 
+  options: "--add-host=forgejo.home.arpa:192.168.1.2" 
   # The parent directory of a job's working directory.
   # If it's empty, /workspace will be used.
   workdir_parent:

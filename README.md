@@ -65,6 +65,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
    **Pihole:** https://pihole.home.arpa
 
 4. **Trust the local Caddy CA for the runner:**
+   
    From the project root, copy the root certificate into the runner directory and set its ownership:
 
    ```bash
@@ -76,16 +77,16 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
    Run these commands after Caddy has started and created its local CA.
 
 5. **Create and configure the runner config:**
+   
    Copy the example file to the active configuration file:
 
    ```bash
    cp forgejo-runner/data/config.yml.example forgejo-runner/data/config.yml
    ```
 
-6. **Set the Forgejo server IP for the runner:** Replace the example address
-   `192.168.1.2` with the IP address of the machine running Forgejo. Update
-   both `extra_hosts` entries in `forgejo-runner/compose.yml` and the
-   `container.options` entry in `forgejo-runner/data/config.yml`, for example:
+6. **Set the Forgejo server IP for the runner:** 
+
+   Replace the example address `192.168.1.2` with the IP address of the machine running Forgejo. Update both `extra_hosts` entries in `forgejo-runner/compose.yml` and the `container.options` entry in `forgejo-runner/data/config.yml`, for example:
 
    ```yaml
    options: "--add-host=forgejo.home.arpa:192.168.1.2"
@@ -101,9 +102,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
 
    ![Forgejo runner running](docs/images/runner-running.png)
 
-   The runner config provides two job labels. These select the container image
-   used to execute a workflow job; they are separate from the Forgejo runner
-   service and its Docker-in-Docker daemon:
+   The runner config provides two job labels. These select the container image used to execute a workflow job; they are separate from the Forgejo runner service and its Docker-in-Docker daemon:
 
    | Workflow label (`runs-on`) | Job image             | What it provides                                                                                                                               |
    | -------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -146,9 +145,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
          token: "PASTE_RUNNER_TOKEN"
    ```
 
-   Keep the connection name `forgejo`, or update any references to it
-   consistently. The local `config.yml` is ignored by Git; do not remove
-   that protection or commit the file containing your token.
+   Keep the connection name `forgejo`, or update any references to it consistently. The local `config.yml` is ignored by Git; do not remove that protection or commit the file containing your token.
 
    ![Runner connection settings in the config file](docs/images/paste-runner-token.png)
 
@@ -169,9 +166,7 @@ Add this line to the hosts file on each computer that should access Forgejo and 
 
 ### Local SSL setup
 
-Caddy's local CA is not trusted automatically by browsers, Git, or job
-containers. Install its root certificate on clients that access the local
-sites.
+Caddy's local CA is not trusted automatically by browsers, Git, or job containers. Install its root certificate on clients that access the local sites.
 
 ### Forgejo server address
 
@@ -181,20 +176,13 @@ Change `192.168.1.2` to the actual IP of the device running Forgejo in:
 - Both `extra_hosts` entries in `forgejo-runner/compose.yml`.
 - `container.options` in `forgejo-runner/data/config.yml`.
 
-If the runner is on another machine, use an IP address reachable from that
-machine. Ensure DNS/host resolution and firewall rules also allow HTTPS access
-to the Forgejo server.
+If the runner is on another machine, use an IP address reachable from that machine. Ensure DNS/host resolution and firewall rules also allow HTTPS access to the Forgejo server.
 
 ### Using a public domain
 
-If Forgejo uses a public domain with a publicly trusted certificate, update the
-Forgejo URL and hostname settings to that domain, and remove or comment out the
-`forgejo.home.arpa` `extra_hosts` entries in `forgejo-runner/compose.yml` and
-the corresponding `container.options` override in
-`forgejo-runner/data/config.yml`.
+If Forgejo uses a public domain with a publicly trusted certificate, update the Forgejo URL and hostname settings to that domain, and remove or comment out the `forgejo.home.arpa` `extra_hosts` entries in `forgejo-runner/compose.yml` and the corresponding `container.options` override in `forgejo-runner/data/config.yml`.
 
-In the `runner.envs` section of `forgejo-runner/data/config.yml`, enable the CA
-variables and disable the insecure TLS overrides as follows:
+In the `runner.envs` section of `forgejo-runner/data/config.yml`, enable the CA variables and disable the insecure TLS overrides as follows:
 
 ```yaml
   envs:
@@ -205,6 +193,4 @@ variables and disable the insecure TLS overrides as follows:
     # NODE_TLS_REJECT_UNAUTHORIZED: 0
 ```
 
-The CA file at `/certs/ca.crt` must be the CA certificate needed to validate
-the configured Forgejo endpoint. Do not leave certificate verification
-disabled for public-domain deployments.
+The CA file at `/certs/ca.crt` must be the CA certificate needed to validate the configured Forgejo endpoint. Do not leave certificate verification disabled for public-domain deployments.
