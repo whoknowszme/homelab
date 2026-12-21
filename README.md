@@ -63,9 +63,14 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
 
    **Forgejo:** https://forgejo.home.arpa
 
-   **Pihole:** https://pihole.home.arpa
+   **Pihole:** https://pihole.home.arpa/admin/login
 
-4. **Trust the local Caddy CA for the runner:**
+   <details>
+     <summary>Pihole default password</summary>
+     <code>your_secure_password_here</code>
+   </details>
+
+5. **Trust the local Caddy CA for the runner:**
 
    From the project root, copy the root certificate into the runner directory and set its ownership:
 
@@ -77,7 +82,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
 
    Run these commands after Caddy has started and created its local CA.
 
-5. **Create and configure the runner config:**
+6. **Create and configure the runner config:**
    
    Copy the example file to the active configuration file:
 
@@ -85,7 +90,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
    cp forgejo-runner/data/config.yml.example forgejo-runner/data/config.yml
    ```
 
-6. **Set the Forgejo server IP for the runner:** 
+7. **Set the Forgejo server IP for the runner:** 
 
    Replace the example address `192.168.1.2` with the IP address of the machine running Forgejo. Update both `extra_hosts` entries in `forgejo-runner/compose.yml` and the `container.options` entry in `forgejo-runner/data/config.yml`, for example:
 
@@ -93,7 +98,7 @@ A Docker Compose homelab stack for hosting Forgejo, a Forgejo Actions runner, Pi
    options: "--add-host=forgejo.home.arpa:192.168.1.2"
    ```
 
-7. **Start the runner:**
+8. **Start the runner:**
 
    ```bash
    sudo docker compose -f forgejo-runner/compose.yml up -d --build
